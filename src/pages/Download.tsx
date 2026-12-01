@@ -50,7 +50,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'pi', name: 'Raspberry Pi', family: 'Edge', icon: '◎',
     blurb: 'SD image or arm64 .deb for Pi 3/4/5 — radar HATs, Sense HAT, ESP32 over USB.',
-    asset: /Thoth-?RPi.*\.img\.gz$|thoth_.*_arm64\.deb$/i,
+    asset: /Thoth-?RPi.*\.img\.(gz|xz)$|thoth_.*_arm64\.deb$/i,
     url: 'https://thothcraft.com/install',
     install: 'curl -fsSL https://thothcraft.com/install.sh | sudo bash',
     then: ['Detects SPI radar, Sense HAT, USB cameras/mics', 'Recognizes an attached thothesp32 automatically', 'Dashboard at http://thoth-<name>.local'],
