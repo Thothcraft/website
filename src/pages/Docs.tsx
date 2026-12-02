@@ -28,62 +28,62 @@ const CARDS: DocCard[] = [
   },
   {
     comp: 'Thoth node',
-    repo: `${GH}/thoth`,
+    repo: `${GH}/thothcraft-iot/tree/main/firmware/room-node`,
     tone: 'node',
     blurb:
       'The daemon on each device: discovers sensors, streams samples, runs models, serves the local dashboard + API, and bridges actions.',
     pages: [
-      { label: 'CLI', href: `${GH}/thoth/blob/main/docs/cli.md` },
-      { label: 'Daemon', href: `${GH}/thoth/blob/main/docs/daemon.md` },
-      { label: 'Local API', href: `${GH}/thoth#readme` },
+      { label: 'CLI', href: 'https://docs.thothcraft.com/#/thoth/cli' },
+      { label: 'Daemon', href: 'https://docs.thothcraft.com/#/thoth/daemon' },
+      { label: 'Local API', href: `${GH}/thothcraft-iot/tree/main/firmware/room-node#readme` },
     ],
   },
   {
     comp: 'ESP32 firmware',
-    repo: `${GH}/esp32`,
+    repo: `${GH}/thothcraft-iot/tree/main/firmware/esp32`,
     tone: 'edge',
     blurb:
       'One unified ESP32-C6 image — roles over the serial console: CSI send/receive plus a raw 802.15.4 (Zigbee) scanner/broadcaster.',
     pages: [
-      { label: 'Firmware README', href: `${GH}/esp32#readme` },
-      { label: 'Roles + console', href: `${GH}/esp32#firmware` },
-      { label: 'Flash tooling', href: `${GH}/esp32/blob/main/flash.py` },
+      { label: 'Firmware README', href: `${GH}/thothcraft-iot/tree/main/firmware/esp32#readme` },
+      { label: 'Roles + console', href: `${GH}/thothcraft-iot/tree/main/firmware/esp32#firmware` },
+      { label: 'Flash tooling', href: `${GH}/thothcraft-iot/blob/main/firmware/esp32/flash.py` },
     ],
   },
   {
     comp: 'Brain',
-    repo: `${GH}/Brain`,
+    repo: `${GH}/thothcraft-brain`,
     tone: 'cloud',
     blurb:
       'The cloud context service: devices, models, captures, context map, predictions, event stream — the stable API behind hub and the phone app.',
     pages: [
-      { label: 'v1 API', href: `${GH}/Brain#readme` },
-      { label: 'Events / SSE', href: `${GH}/Brain` },
-      { label: 'Context map', href: `${GH}/Brain` },
+      { label: 'v1 API', href: `${GH}/thothcraft-brain#readme` },
+      { label: 'Events / SSE', href: `${GH}/thothcraft-brain` },
+      { label: 'Context map', href: `${GH}/thothcraft-brain` },
     ],
   },
   {
     comp: 'thothHUB',
-    repo: `${GH}/ResearchPortal`,
+    repo: `${GH}/thothcraft-apps/tree/main/web/hub`,
     tone: 'hub',
     blurb:
       'The web portal at hub.thothcraft.com — pair nodes, browse captures, manage models and automations, watch predictions live.',
     pages: [
       { label: 'Portal', href: 'https://hub.thothcraft.com' },
-      { label: 'Auth', href: `${GH}/ResearchPortal` },
-      { label: 'Room scene', href: `${GH}/ResearchPortal` },
+      { label: 'Auth', href: `${GH}/thothcraft-apps/tree/main/web/hub` },
+      { label: 'Room scene', href: `${GH}/thothcraft-apps/tree/main/web/hub` },
     ],
   },
   {
     comp: 'thoth-app',
-    repo: `${GH}/thoth-app`,
+    repo: `${GH}/thothcraft-apps`,
     tone: 'phone',
     blurb:
       'The Flutter companion app — your pocket dashboard: nodes, live context, capture labeling, BLE map, watch relay, automations.',
     pages: [
       { label: 'Install', href: '/download' },
       { label: 'Agent skill', href: '/skill' },
-      { label: 'Repo', href: `${GH}/thoth-app` },
+      { label: 'Repo', href: `${GH}/thothcraft-apps` },
     ],
   },
 ]

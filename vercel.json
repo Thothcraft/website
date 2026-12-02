@@ -2,11 +2,6 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "docs.thothcraft.com" }],
-      "destination": "/docs"
-    },
-    {
-      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

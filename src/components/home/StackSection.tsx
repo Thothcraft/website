@@ -18,7 +18,7 @@ const STACK: Array<{
     ],
     links: [
       { href: 'https://pypi.org/project/whispy/', label: 'PyPI' },
-      { href: 'https://github.com/gadm21/whispy', label: 'Docs' },
+      { href: 'https://docs.thothcraft.com/#/whispy/README', label: 'Docs' },
     ],
   },
   {
@@ -31,7 +31,7 @@ const STACK: Array<{
     ],
     links: [
       { href: 'https://thothcraft.com/download', label: 'Installer' },
-      { href: 'https://github.com/Thothcraft/thoth', label: 'Docs' },
+      { href: 'https://github.com/Thothcraft/thothcraft-iot/tree/main/firmware/room-node', label: 'Source' },
     ],
   },
   {
@@ -40,7 +40,7 @@ const STACK: Array<{
     cmds: [{ kind: 'shell', label: 'Pair a node', cmd: 'thoth pair' }],
     links: [
       { href: 'https://hub.thothcraft.com', label: 'thothHUB' },
-      { href: 'https://github.com/Thothcraft/Brain', label: 'Docs' },
+      { href: 'https://github.com/Thothcraft/thothcraft-brain', label: 'Source' },
     ],
   },
   {
@@ -50,7 +50,7 @@ const STACK: Array<{
       { kind: 'pypi', label: 'PyPI', cmd: 'pip install whispy' },
       { kind: 'shell', label: 'Node API', cmd: 'thoth sensors' },
     ],
-    links: [{ href: 'https://github.com/Thothcraft/thoth', label: 'API reference' }],
+    links: [{ href: 'https://docs.thothcraft.com/#/thoth/README', label: 'API reference' }],
   },
   {
     name: 'INTELLIGENT SOFTWARE',

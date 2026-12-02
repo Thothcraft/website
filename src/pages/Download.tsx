@@ -3,9 +3,13 @@ import { motion } from 'motion/react'
 import { CellLogo, CellLoader } from '../components/brand/CellLogo'
 import './download.css'
 
-const REPO = 'Thothcraft/thothNode'
-const RELEASES = `https://github.com/${REPO}/releases`
-const API = `https://api.github.com/repos/${REPO}/releases/latest`
+// Releases are split across the two artifact repos: devices/firmware/images on
+// thothcraft-iot, client apps (desktop, mobile) on thothcraft-apps.
+const IOT = 'Thothcraft/thothcraft-iot'
+const APPS = 'Thothcraft/thothcraft-apps'
+const RELEASES = `https://github.com/${IOT}/releases`
+const APP_RELEASES = `https://github.com/${APPS}/releases`
+const feed = (repo: string) => `https://api.github.com/repos/${repo}/releases?per_page=20`
 
 type PlatformId = 'windows' | 'macos' | 'linux' | 'pi' | 'android' | 'ios' | 'esp32' | 'watch'
 
@@ -26,8 +30,9 @@ interface Platform {
 const PLATFORMS: Platform[] = [
   {
     id: 'windows', name: 'Windows', family: 'Desktop', icon: '⊞',
-    blurb: 'Installer + `thoth` CLI. Runs as a background service with tray icon.',
-    asset: /Thoth-Setup.*\.exe$/i,
+    blurb: 'thothcraft desktop app — one-click installer, Google sign-in, LAN file sharing.',
+    asset: /thothcraft-windows-setup.*\.exe$|thothcraft-setup\.exe$/i,
+    url: APP_RELEASES,
     install: '$f="$env:TEMP\\thoth-install.ps1"; irm https://thothcraft.com/install.ps1 -OutFile $f; & $f',
     then: ['Collects built-in sensors, Wi-Fi and BLE scans every 60 s', 'Dashboard at http://thoth.local', 'Pair with `thoth pair`'],
   },
@@ -59,7 +64,7 @@ const PLATFORMS: Platform[] = [
     id: 'android', name: 'Android', family: 'Mobile', icon: '▲',
     blurb: 'The phone is a node: sensors, BLE beacon, watch bridge, notifications.',
     asset: /thoth.*\.apk$/i,
-    url: 'https://github.com/Thothcraft/thoth-app',
+    url: APP_RELEASES,
     install: 'Google Play — or sideload the APK below',
     then: ['Connects your Thoth watch automatically', 'Stays connected with the screen off', 'Push notifications from automations'],
   },
@@ -75,15 +80,15 @@ const PLATFORMS: Platform[] = [
     id: 'esp32', name: 'thothesp32', family: 'Firmware', icon: '⬡',
     blurb: 'One ESP32-C6 image, runtime role: CSI transmitter or serial receiver — flip over the console, no reflash.',
     asset: /thoth_csi.*\.bin$|thothesp32.*\.bin$/i,
-    url: 'https://github.com/Thothcraft/thothESP',
-    install: 'git clone https://github.com/Thothcraft/thothESP && python thothESP/flash.py --port COM10',
+    url: `https://github.com/${IOT}/tree/main/firmware/esp32`,
+    install: 'git clone --depth 1 https://github.com/Thothcraft/thothcraft-iot && python thothcraft-iot/firmware/esp32/flash.py --port COM10',
     then: ['Boots as CSI receiver by default', '`role=send` over serial switches to transmitter', 'Feeds whispy-sensor-csi on any node over USB'],
   },
   {
     id: 'watch', name: 'Thoth watch', family: 'Firmware', icon: '◷',
     blurb: 'Signed PineTime firmware (thothIoT): motion, heart rate, neighbour scan.',
     asset: /thothiot.*\.zip$/i,
-    url: 'https://github.com/Thothcraft/thothWatch',
+    url: `https://github.com/${IOT}/tree/main/firmware/watch`,
     install: 'Update from the Thoth app — Devices → Watch',
     then: ['Recognized and paired by the app instantly', 'Streams motion + HR through any nearby node', 'Cell boot screen and progress UI'],
   },
@@ -164,22 +169,35 @@ function Terminal({ platform }: { platform: Platform }) {
 
 export default function Download() {
   const [selected, setSelected] = useState<PlatformId>('windows')
-  const [release, setRelease] = useState<Release | null>(null)
+  const [releases, setReleases] = useState<Release[]>([])
   const [state, setState] = useState<'loading' | 'ok' | 'none'>('loading')
 
   useEffect(() => { setSelected(detect()) }, [])
   useEffect(() => {
     let alive = true
-    fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((r: Release) => { if (alive) { setRelease(r); setState('ok') } })
-      .catch(() => { if (alive) setState('none') })
+    const get = (repo: string) =>
+      fetch(feed(repo), { headers: { Accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? (r.json() as Promise<Release[]>) : []))
+        .catch(() => [] as Release[])
+    Promise.all([get(IOT), get(APPS)]).then(([iot, apps]) => {
+      if (!alive) return
+      const all = [...iot, ...apps].sort((a, b) => b.published_at.localeCompare(a.published_at))
+      setReleases(all)
+      setState(all.length ? 'ok' : 'none')
+    })
     return () => { alive = false }
   }, [])
 
+  // Header metadata follows the device/firmware stream (thothcraft-iot).
+  const release = releases.find((r) => r.html_url.includes(IOT)) ?? releases[0] ?? null
   const platform = PLATFORMS.find((p) => p.id === selected) ?? PLATFORMS[0]
-  const assetFor = useMemo(() => (p: Platform) =>
-    release?.assets.find((a) => p.asset.test(a.name)), [release])
+  const assetFor = useMemo(() => (p: Platform) => {
+    for (const r of releases) {
+      const a = r.assets.find((x) => p.asset.test(x.name))
+      if (a) return a
+    }
+    return undefined
+  }, [releases])
   const sums = release?.assets.find((a) => /SHA256SUMS/i.test(a.name))
   const primary = assetFor(platform)
 

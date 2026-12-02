@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import './plans.css'
 
-const PORTAL_AUTH = 'https://portal-three-rho.vercel.app/auth'
+const PORTAL_AUTH = 'https://hub.thothcraft.com/auth'
 
 interface Plan {
   id: 'free' | 'home' | 'research'

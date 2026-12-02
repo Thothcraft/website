@@ -42,8 +42,8 @@ if [ -z "$PY" ]; then
 fi
 echo "Using Python: $($PY --version)"
 
-WHISPY_REPO="git+https://github.com/gadm21/whispy.git"
-THOTH_REPO="git+https://github.com/Thothcraft/thoth.git"
+WHISPY_REPO="git+https://github.com/Thothcraft/whispy.git"
+THOTH_REPO="git+https://github.com/Thothcraft/thothcraft-iot.git#subdirectory=firmware/room-node"
 if [ -n "$LOCAL" ]; then
     EXTRA=""
     [ "$NO_SENSORS" -eq 0 ] && EXTRA="[sensors]"

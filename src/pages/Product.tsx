@@ -52,7 +52,7 @@ export default function Product() {
           <div className="product-ctas">
             <a
               className="buy"
-              href="https://portal-three-rho.vercel.app/buy"
+              href="https://hub.thothcraft.com/buy"
               target="_blank"
               rel="noopener"
             >

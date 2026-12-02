@@ -18,7 +18,7 @@ or ask Brain to refresh it.
 ## Setup (once)
 
 ```bash
-pip install "git+https://github.com/gadm21/whispy#subdirectory=packages/whispy"
+pip install "git+https://github.com/Thothcraft/whispy#subdirectory=packages/whispy"
 export WHISPY_API_KEY=<token>        # or: python -c "import whispy; whispy.Client.login('email','password')"
 ```
 
