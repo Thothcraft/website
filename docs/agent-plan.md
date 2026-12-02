@@ -22,9 +22,8 @@ requirements/design pages under `#/repos/*`.
 - Downloads: `src/pages/Download.tsx` reads `releases?per_page=20` from
   `Thothcraft/thothcraft-iot` (node, image, firmware) and
   `Thothcraft/thothcraft-apps` (desktop `desktop-v*`, mobile `mobile-v*`) and
-  picks the newest asset per platform regex. If `thothcraft-apps` is private
-  its assets are not publicly downloadable — check, and fall back to the
-  release page link.
+  picks the newest asset per platform regex. All five repos are public;
+  release assets download anonymously.
 - Install scripts `public/install`, `install.sh`, `install.ps1` pip-install
   `whispy` from `Thothcraft/whispy` and the node from
   `thothcraft-iot#subdirectory=firmware/room-node`.
@@ -56,8 +55,7 @@ platforms; five repos (apps, iot, brain, whispy SDK, website).
 4. **StackSection / Docs page links**: every link points to an existing URL
    (repo paths in the consolidated repos or docs.thothcraft.com hash routes).
    Write a link checker `scripts/check-links.mjs` that extracts absolute
-   URLs from `src/` and `public/` and HEADs them (allow 200/301/302; GitHub
-   private repo links may 404 — list them separately).
+   URLs from `src/` and `public/` and HEADs them (allow 200/301/302).
 5. **Interfaces showcase**: Home · Timeline · Tasks · Files · Devices ·
    Context, with the capability map (files/notes/passwords, chat/whisper/
    Piper, occupancy/activity/localization, office, initiator, smart home,
