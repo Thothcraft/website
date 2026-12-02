@@ -46,8 +46,8 @@ if (-not $py) {
 }
 Write-Host "Using Python: $(& $py --version)"
 
-$whispyRepo = "git+https://github.com/gadm21/whispy.git#subdirectory=packages/whispy"
-$thothRepo = "git+https://github.com/Thothcraft/thoth.git"
+$whispyRepo = "git+https://github.com/Thothcraft/whispy.git#subdirectory=packages/whispy"
+$thothRepo = "git+https://github.com/Thothcraft/thothcraft-iot.git#subdirectory=firmware/room-node"
 
 if ($Local) {
     $whispy = Join-Path $Local "whispy"
