@@ -86,6 +86,18 @@ const CARDS: DocCard[] = [
       { label: 'Repo', href: `${GH}/thothcraft-apps` },
     ],
   },
+  {
+    comp: 'Browser companion',
+    repo: `${GH}/thothcraft-apps/tree/main/web/extension`,
+    tone: 'edge',
+    blurb:
+      'The Chrome/Edge extension — a digital sensor and an assistant at once: context-aware sidebar, activity sensing into the unified timeline, web memory, task delegation and approval-gated automation.',
+    pages: [
+      { label: 'Extension README', href: `${GH}/thothcraft-apps/tree/main/web/extension#readme` },
+      { label: 'Install', href: '/download' },
+      { label: 'Edge Brain', href: `${GH}/thothcraft-brain/tree/main/deploy/edge` },
+    ],
+  },
 ]
 
 const PATHS = [

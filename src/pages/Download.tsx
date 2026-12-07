@@ -11,12 +11,12 @@ const RELEASES = `https://github.com/${IOT}/releases`
 const APP_RELEASES = `https://github.com/${APPS}/releases`
 const feed = (repo: string) => `https://api.github.com/repos/${repo}/releases?per_page=20`
 
-type PlatformId = 'windows' | 'macos' | 'linux' | 'pi' | 'android' | 'ios' | 'esp32' | 'watch'
+type PlatformId = 'windows' | 'macos' | 'linux' | 'pi' | 'android' | 'ios' | 'esp32' | 'watch' | 'chrome'
 
 interface Platform {
   id: PlatformId
   name: string
-  family: 'Desktop' | 'Edge' | 'Mobile' | 'Firmware'
+  family: 'Desktop' | 'Edge' | 'Mobile' | 'Firmware' | 'Browser'
   blurb: string
   asset: RegExp
   /** Fallback link shown when the latest release has no matching asset —
@@ -92,9 +92,17 @@ const PLATFORMS: Platform[] = [
     install: 'Update from the Thoth app — Devices → Watch',
     then: ['Recognized and paired by the app instantly', 'Streams motion + HR through any nearby node', 'Cell boot screen and progress UI'],
   },
+  {
+    id: 'chrome', name: 'Chrome / Edge', family: 'Browser', icon: '◍',
+    blurb: 'Browser companion — context-aware sidebar, activity sensing into the unified timeline, web memory, task delegation.',
+    asset: /thothcraft-companion.*\.zip$/i,
+    url: `https://github.com/${APPS}/tree/main/web/extension`,
+    install: `git clone --depth 1 https://github.com/${APPS} && echo "Load thothcraft-apps/web/extension at chrome://extensions"`,
+    then: ['Sidebar chat grounded in the page you are reading', 'Browsing activity joins the unified timeline', 'Web memory + delegation to Edge Brain agents'],
+  },
 ]
 
-const FAMILIES: Platform['family'][] = ['Desktop', 'Edge', 'Mobile', 'Firmware']
+const FAMILIES: Platform['family'][] = ['Desktop', 'Edge', 'Mobile', 'Firmware', 'Browser']
 
 interface Asset { name: string; browser_download_url: string; size: number }
 interface Release { tag_name: string; name: string; published_at: string; html_url: string; assets: Asset[] }
