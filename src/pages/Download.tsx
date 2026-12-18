@@ -39,7 +39,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'macos', name: 'macOS', family: 'Desktop', icon: '',
     blurb: 'Universal .pkg + `thoth` CLI as a LaunchAgent.',
-    asset: /Thoth.*\.pkg$/i,
+    asset: /Thoth.*\.(pkg|dmg)$/i,
     url: 'https://thothcraft.com/install',
     install: 'curl -fsSL https://thothcraft.com/install.sh | bash',
     then: ['Camera, mic, Wi-Fi and BLE with macOS permission prompts', 'Dashboard at http://thoth.local', 'Pair with `thoth pair`'],
