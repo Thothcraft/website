@@ -10,7 +10,8 @@ import { Office } from './Office'
 import { LivingArea } from './LivingArea'
 import { Bedroom } from './Bedroom'
 import { Person, WalkingPerson } from './Person'
-import { ThothNode } from './ThothNode'
+import { ThothOneModel } from '@/components/hardware/models'
+import { Box } from './parts'
 import { RoomFloor } from './Room'
 import { ObservationOverlay } from './ObservationOverlay'
 import { SemanticOverlay } from './SemanticOverlay'
@@ -90,7 +91,7 @@ function Daylight({ reducedMotion }: { reducedMotion: boolean }) {
       intensity={2.1}
       color="#fff4e0"
       castShadow
-      shadow-mapSize={[1024, 1024]}
+      shadow-mapSize={[2048, 2048]}
       shadow-camera-left={-8}
       shadow-camera-right={8}
       shadow-camera-top={8}
@@ -114,7 +115,7 @@ export default function LivingSpace({ mode, isMobile, reducedMotion, selectedRoo
 
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={[1, isMobile ? 1.5 : 2]}
       shadows
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       style={{ position: 'absolute', inset: 0 }}
@@ -152,9 +153,21 @@ export default function LivingSpace({ mode, isMobile, reducedMotion, selectedRoo
       <Person position={[-2.5, 0.42, -2.0]} seated rotationY={Math.PI} />
       <WalkingPerson reducedMotion={reducedMotion} />
 
-      {/* sensing nodes */}
-      <ThothNode position={[ANCHORS.nodeOffice[0], ANCHORS.nodeOffice[1], ANCHORS.nodeOffice[2]]} rotationY={Math.PI / 2} />
-      <ThothNode position={[ANCHORS.nodeLiving[0], ANCHORS.nodeLiving[1], ANCHORS.nodeLiving[2]]} rotationY={-Math.PI / 2} />
+      {/* Existing Room1 geometry, enlarged slightly for readability in the room model. */}
+      <group position={[...ANCHORS.nodeOffice]} rotation={[0, Math.PI / 2, 0]} scale={0.023}>
+        <ThothOneModel open={false} />
+      </group>
+      {/* Edge Brain — conceptual compute enclosure, not a final mechanical model. */}
+      <group position={[-3.73, 0.22, -2.9]}>
+        <Box p={[0, 0, 0]} s={[0.3, 0.4, 0.3]} c="#454744" />
+        <Box p={[0, 0.18, 0]} s={[0.29, 0.035, 0.29]} c="#cbc6b9" />
+        <Box p={[0.04, 0.05, 0.152]} s={[0.035, 0.012, 0.01]} c="#7eac8b" />
+      </group>
+      {/* Phone app on the living room table. */}
+      <group position={[2.25, 0.49, 0.6]} rotation={[0, 0.2, 0]}>
+        <Box p={[0, 0, 0]} s={[0.08, 0.012, 0.16]} c="#3a3b3a" />
+        <Box p={[0, 0.008, 0]} s={[0.069, 0.004, 0.145]} c="#758a87" />
+      </group>
 
       {/* interactive room floors */}
       {(Object.keys(ROOMS) as RoomId[]).map((r) => (

@@ -97,24 +97,18 @@ export function ObservationOverlay() {
   return (
     <group>
       <RadarArcs center={[ANCHORS.nodeOffice[0], 0, ANCHORS.nodeOffice[2]]} />
-      <RadarArcs center={[ANCHORS.nodeLiving[0], 0, ANCHORS.nodeLiving[2]]} />
-      <CsiPath from={[4.4, 0.9, 2.9]} to={ANCHORS.nodeLiving} />
-      <CsiPath from={[4.4, 0.9, 2.9]} to={ANCHORS.nodeOffice} />
+      <CsiPath from={ANCHORS.nodeOffice} to={[-3.73, 0.45, -2.9]} />
+      <CsiPath from={ANCHORS.personDesk} to={[-3.73, 0.45, -2.9]} />
       <TrackDot />
-
-      <ObsLabel position={[ANCHORS.nodeOffice[0], ANCHORS.nodeOffice[1] + 0.35, ANCHORS.nodeOffice[2]]}>
-        Radar
+      <ObsLabel position={[ANCHORS.nodeOffice[0], ANCHORS.nodeOffice[1] + 0.37, ANCHORS.nodeOffice[2]]}>
+        Room1 · radar
       </ObsLabel>
-      <ObsLabel position={[ANCHORS.nodeLiving[0], ANCHORS.nodeLiving[1] + 0.35, ANCHORS.nodeLiving[2]]}>
-        Radar · BLE
+      <ObsLabel position={[-3.85, 0.75, -2.45]}>Edge Brain</ObsLabel>
+      <ObsLabel position={[-2.35, 1.57, -1.88]}>Watch · necklace</ObsLabel>
+      <ObsLabel position={[ANCHORS.monitor[0], ANCHORS.monitor[1] + 0.68, ANCHORS.monitor[2]]}>
+        Desktop · Chrome
       </ObsLabel>
-      <ObsLabel position={[2.6, 1.5, 1.2]}>Wi-Fi CSI</ObsLabel>
-      <ObsLabel position={[ANCHORS.monitor[0], ANCHORS.monitor[1] + 0.45, ANCHORS.monitor[2]]}>
-        Computer state
-      </ObsLabel>
-      <ObsLabel position={[ANCHORS.envSensor[0], ANCHORS.envSensor[1] + 0.3, ANCHORS.envSensor[2]]}>
-        Environment
-      </ObsLabel>
+      <ObsLabel position={[2.25, 0.95, 0.6]}>Phone</ObsLabel>
     </group>
   )
 }

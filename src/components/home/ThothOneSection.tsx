@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 
 const TRAITS = [
-  '60 GHz radar',
-  'Synchronized data collection',
-  'Presence and localization',
-  'Optional camera / reference sensing',
-  'Local-first operation',
-  'Developer and research access',
+  'Edge Brain — local compute',
+  'Room1 — radar sensing',
+  'Watch — motion sensing',
+  'Necklace — audio capture',
+  'Desktop · phone · Chrome · Hub',
 ]
 
 /**
@@ -19,17 +18,14 @@ export function ThothOneSection() {
     <section className="section thoth-one" aria-labelledby="thoth-one-h">
       <div className="thoth-one-grid">
         <div>
-          <p className="kicker">ROOM1 · PERSON1 KIT</p>
-          <h2 id="thoth-one-h">Presence, not surveillance.</h2>
+          <p className="kicker">PERSON1</p>
+          <h2 id="thoth-one-h">One person. One personal computer.</h2>
           <p className="lede">
-            Room1 is a Raspberry Pi–based sensing node — radar plus two ESP32-C6
-            CSI boards — and the room half of the person1 kit. It observes a
-            room locally and feeds the context layer; the camera remains an
-            explicit choice.
+            Four connected nodes. One persistent assistant, available through your apps.
           </p>
           <div className="thoth-one-ctas">
-            <Link className="btn btn-primary" to="/product">Meet Room1</Link>
-            <Link className="btn btn-ghost" to="/download">Install on your own hardware</Link>
+            <Link className="btn btn-primary" to="/product">Explore person1</Link>
+            <Link className="btn btn-ghost" to="/download">See the apps</Link>
           </div>
         </div>
         <ul className="thoth-one-traits">

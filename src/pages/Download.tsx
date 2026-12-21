@@ -30,27 +30,21 @@ interface Platform {
 const PLATFORMS: Platform[] = [
   {
     id: 'windows', name: 'Windows', family: 'Desktop', icon: '⊞',
-    blurb: 'thothcraft desktop app — one-click installer, Google sign-in, LAN file sharing.',
-    asset: /thothcraft-windows-setup.*\.exe$|thothcraft-setup\.exe$/i,
-    url: APP_RELEASES,
-    install: '$f="$env:TEMP\\thoth-install.ps1"; irm https://thothcraft.com/install.ps1 -OutFile $f; & $f',
-    then: ['Collects built-in sensors, Wi-Fi and BLE scans every 60 s', 'Dashboard at http://thoth.local', 'Pair with `thoth pair`'],
+    blurb: 'Thothcraft desktop app for Windows.',
+    asset: /thothcraft.*(?:setup|windows).*\.exe$/i, url: APP_RELEASES,
+    install: 'Open the Windows release installer', then: ['Sign in', 'Connect Edge Brain'],
   },
   {
-    id: 'macos', name: 'macOS', family: 'Desktop', icon: '',
-    blurb: 'Universal .pkg + `thoth` CLI as a LaunchAgent.',
-    asset: /Thoth.*\.(pkg|dmg)$/i,
-    url: 'https://thothcraft.com/install',
-    install: 'curl -fsSL https://thothcraft.com/install.sh | bash',
-    then: ['Camera, mic, Wi-Fi and BLE with macOS permission prompts', 'Dashboard at http://thoth.local', 'Pair with `thoth pair`'],
+    id: 'macos', name: 'macOS', family: 'Desktop', icon: '●',
+    blurb: 'Thothcraft desktop app for macOS.',
+    asset: /thoth.*\.(pkg|dmg)$/i, url: APP_RELEASES,
+    install: 'Open the macOS release package', then: ['Sign in', 'Connect Edge Brain'],
   },
   {
-    id: 'linux', name: 'Linux (apt)', family: 'Desktop', icon: '◆',
-    blurb: 'Debian/Ubuntu package from the Thoth apt repository (amd64, arm64).',
-    asset: /thoth_.*_amd64\.deb$/i,
-    url: 'https://thothcraft.com/install',
-    install: 'curl -fsSL https://thothcraft.com/install.sh | sudo bash',
-    then: ['systemd service `thoth`', 'Dashboard at http://thoth-<name>.local', '`apt upgrade` keeps it current'],
+    id: 'linux', name: 'Linux', family: 'Desktop', icon: '◆',
+    blurb: 'Thothcraft desktop app for Linux.',
+    asset: /thoth.*(?:\.deb|\.AppImage)$/i, url: APP_RELEASES,
+    install: 'Open the Linux release package', then: ['Sign in', 'Connect Edge Brain'],
   },
   {
     id: 'pi', name: 'Raspberry Pi', family: 'Edge', icon: '◎',
@@ -65,15 +59,15 @@ const PLATFORMS: Platform[] = [
     blurb: 'The phone is a node: sensors, BLE beacon, watch bridge, notifications.',
     asset: /thoth.*\.apk$/i,
     url: APP_RELEASES,
-    install: 'Google Play — or sideload the APK below',
-    then: ['Connects your Thoth watch automatically', 'Stays connected with the screen off', 'Push notifications from automations'],
+    install: 'Open a published Android release APK',
+    then: ['Pair your watch in the app', 'Review background permissions', 'Push notifications from automations'],
   },
   {
     id: 'ios', name: 'iOS', family: 'Mobile', icon: '●',
     blurb: 'Same app on iPhone — sensors, watch bridge, notifications.',
     asset: /thoth.*\.ipa$/i,
     url: 'https://hub.thothcraft.com/auth',
-    install: 'TestFlight invite from the hub',
+    install: 'Open Hub to check iOS availability',
     then: ['Background BLE within iOS limits', 'Notifications from automations', 'Shares the same account as every node'],
   },
   {
@@ -90,7 +84,7 @@ const PLATFORMS: Platform[] = [
     asset: /thothiot.*\.zip$/i,
     url: `https://github.com/${IOT}/tree/main/firmware/watch`,
     install: 'Update from the Thoth app — Devices → Watch',
-    then: ['Recognized and paired by the app instantly', 'Streams motion + HR through any nearby node', 'Cell boot screen and progress UI'],
+    then: ['Pair through the compatible app', 'Streams motion + HR through any nearby node', 'Cell boot screen and progress UI'],
   },
   {
     id: 'chrome', name: 'Chrome / Edge', family: 'Browser', icon: '◍',
@@ -143,7 +137,7 @@ function Typed({ text }: { text: string }) {
 function Terminal({ platform }: { platform: Platform }) {
   const [copied, setCopied] = useState(false)
   const command = platform.install
-  const runnable = !/^(Google|TestFlight|Update)/.test(command)
+  const runnable = !/^(Google|TestFlight|Update|Open)/.test(command)
   const copy = async () => {
     try { await navigator.clipboard.writeText(command); setCopied(true); setTimeout(() => setCopied(false), 1400) } catch { /* clipboard denied */ }
   }
@@ -219,11 +213,9 @@ export default function Download() {
         </motion.div>
         <div className="dl-hero-copy">
           <p className="eyebrow">Releases {release ? `· ${release.tag_name}` : ''}</p>
-          <h1>Every device<br />becomes a node.</h1>
+          <h1>Thoth on<br />your devices.</h1>
           <p className="lede">
-            One Thoth for laptops, Raspberry Pis, phones, ESP32 boards and watches. Install it and it starts
-            sensing right away: built-in sensors, Wi-Fi and BLE scans, on a schedule you control. Nearby
-            nodes find each other on <code>thoth.local</code>.
+            Desktop, phone and Chrome apps, plus person1 device firmware. Select your platform to see published release assets or source instructions.
           </p>
           <div className="dl-cta">
             {primary ? (
@@ -302,9 +294,9 @@ export default function Download() {
 
       <section className="dl-steps">
         {[
-          ['01', 'Install', 'Run the installer or one-liner. Rerun anytime to update; your data and settings stay.'],
-          ['02', 'It senses', 'Collection starts immediately at the default interval. Change it with `thoth collect --interval 30s --sensors wifi,ble`.'],
-          ['03', 'Pair', '`thoth pair` links the node to your hub account so the context map, models and automations follow it.'],
+          ['01', 'Install', 'Use a published release for your platform or follow the repository instructions.'],
+          ['02', 'Connect', 'Sign in and connect your Edge Brain. Review collection and device permissions.'],
+          ['03', 'Use Thoth', 'Open the assistant, timeline or tasks in your connected app.'],
         ].map(([n, t, d], i) => (
           <motion.div key={n} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ delay: i * 0.1 }}>

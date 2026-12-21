@@ -23,7 +23,7 @@ export function ContextPanel() {
         ))}
       </div>
       <div className="context-state">
-        <p className="inspector-kicker">OFFICE STATE</p>
+        <p className="inspector-kicker">SAMPLE OFFICE STATE</p>
         <dl>
           <div><dt>Occupied</dt><dd>{office.occupied ? 'Yes' : 'No'}</dd></div>
           <div><dt>People</dt><dd>{office.peopleEstimate}</dd></div>
@@ -34,7 +34,7 @@ export function ContextPanel() {
         </dl>
       </div>
       <div className="context-events">
-        <p className="inspector-kicker">EVENTS</p>
+        <p className="inspector-kicker">SAMPLE EVENTS</p>
         <EventTimeline compact />
       </div>
     </div>

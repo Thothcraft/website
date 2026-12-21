@@ -6,7 +6,7 @@ const LAYERS = [
 ]
 
 /**
- * Section D — Private by architecture. Each consumer receives only the
+ * Section D — Local-first by design. Each consumer receives only the
  * level of representation it is authorized to access.
  */
 export function PrivacyLayers() {
@@ -15,10 +15,9 @@ export function PrivacyLayers() {
       <div className="section-head">
         <p className="kicker">ACCESS BY LEVEL</p>
         <div>
-          <h2 id="privacy-h">Private by architecture.</h2>
+          <h2 id="privacy-h">Local-first by design.</h2>
           <p className="lede">
-            Applications and agents receive only the level they are authorized to
-            access — most never need to touch a raw signal.
+            Edge Brain is designed to process and retain context locally.
           </p>
         </div>
       </div>
@@ -35,7 +34,7 @@ export function PrivacyLayers() {
         ))}
       </ol>
       <p className="privacy-note">
-        Access is granted per level, per consumer — not assumed from the sensor.
+        Collection, access and external integrations require explicit configuration.
       </p>
     </section>
   )

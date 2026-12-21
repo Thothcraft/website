@@ -14,13 +14,10 @@ import './app.css'
 const PORTAL_URL = 'https://hub.thothcraft.com/auth'
 
 const NAV_ITEMS = [
-  { label: 'Platform', to: '/#platform' },
-  { label: 'Developers', to: '/#developers' },
-  { label: 'Research', to: '/#research' },
+  { label: 'How it works', to: '/#platform' },
+  { label: 'Features', to: '/#developers' },
   { label: 'person1', to: '/product' },
-  { label: 'Hardware', to: '/hardware' },
-  { label: 'Plans', to: '/plans' },
-  { label: 'Agent skill', to: '/skill' },
+  { label: 'Apps', to: '/download' },
   { label: 'Docs', to: '/docs' },
 ]
 
@@ -57,7 +54,7 @@ function Header() {
     <header className={`site-header ${scrolled || menuOpen ? 'is-solid' : ''}`}>
       <Link className="brand" to="/" aria-label="Thothcraft home">
         <span className="brand-mark" aria-hidden="true"><CellLogo size={30} /></span>
-        <span className="brand-word">Thoth</span>
+        <span className="brand-word">Thothcraft</span>
       </Link>
 
       <nav className="site-nav" aria-label="Main navigation">
@@ -67,8 +64,7 @@ function Header() {
       </nav>
 
       <div className="header-actions">
-        <Link className="install-link" to="/download">Install</Link>
-        <a className="portal-link" href={PORTAL_URL} target="_blank" rel="noopener">Portal</a>
+        <a className="portal-link" href={PORTAL_URL}>Sign in</a>
         <button
           className="menu-btn"
           aria-expanded={menuOpen}
@@ -86,8 +82,7 @@ function Header() {
           {NAV_ITEMS.map((item) => (
             <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</Link>
           ))}
-          <Link to="/download" onClick={() => setMenuOpen(false)}>Install</Link>
-          <a href={PORTAL_URL} target="_blank" rel="noopener">Portal ↗</a>
+          <a href={PORTAL_URL}>Sign in</a>
         </nav>
       )}
     </header>
@@ -101,28 +96,27 @@ function Footer() {
         <div>
           <Link className="brand" to="/" aria-label="Thothcraft home">
             <span className="brand-mark" aria-hidden="true"><CellLogo size={30} tone="dark" /></span>
-            <span className="brand-word">Thoth</span>
+            <span className="brand-word">Thothcraft</span>
           </Link>
-          <p className="footer-tag">The context layer between the physical world and intelligent software.</p>
+          <p className="footer-tag">Personal intelligence across your devices.</p>
         </div>
         <nav aria-label="Footer — platform">
           <p className="footer-head">Platform</p>
           <Link to="/#platform">Overview</Link>
           <Link to="/#stack">The stack</Link>
-          <Link to="/#developers">Developers</Link>
+          <Link to="/#developers">Features</Link>
           <Link to="/docs">Docs</Link>
-          <Link to="/#research">Research</Link>
         </nav>
         <nav aria-label="Footer — product">
           <p className="footer-head">Product</p>
           <Link to="/product">person1</Link>
-          <Link to="/plans">Plans</Link>
+          <Link to="/hardware">Hardware</Link>
           <Link to="/download">Install</Link>
           <Link to="/skill">Agent skill</Link>
         </nav>
         <nav aria-label="Footer — company">
           <p className="footer-head">Access</p>
-          <a href={PORTAL_URL} target="_blank" rel="noopener">Portal ↗</a>
+          <a href={PORTAL_URL}>Sign in</a>
           <a href="mailto:hello@thothcraft.com">hello@thothcraft.com</a>
         </nav>
       </div>
@@ -153,7 +147,7 @@ export default function App() {
           <Route path="/privacy" element={<Legal />} />
           <Route path="/terms" element={<Legal />} />
           <Route path="/shop" element={<Navigate to="/product" replace />} />
-          <Route path="/features" element={<Navigate to="/" replace />} />
+          <Route path="/features" element={<Navigate to="/#developers" replace />} />
           <Route path="/thothcraft/download" element={<Navigate to="/download" replace />} />
           <Route path="/projects" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />

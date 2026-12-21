@@ -1,4 +1,4 @@
-export type HardwareId = 'room1' | 'esp32' | 'pinetime'
+export type HardwareId = 'room1' | 'esp32' | 'pinetime' | 'edge-brain' | 'necklace'
 
 export interface HardwareSpec {
   id: HardwareId
@@ -33,9 +33,23 @@ export const HARDWARE: Record<HardwareId, HardwareSpec> = {
       'Presence, motion and XY localisation from radar + Wi-Fi CSI — no camera needed',
       'Optional USB camera as an extra modality',
       'Runs the thoth node daemon: sensors, models, automations, Brain uplink',
-      'Room node of person1 — pair it with the necklace, watch and earbuds',
+      'Room node of person1 — pair it with Edge Brain, necklace and watch',
     ],
     docs: 'https://docs.thothcraft.com/#/hardware/room1',
+  },
+  'edge-brain': {
+    id: 'edge-brain', name: 'Edge Brain',
+    tagline: 'Local compute node for Thoth',
+    specs: [['Role', 'Inference, context, memory, task execution'], ['Enclosure', 'Configuration-dependent']],
+    features: ['Connects Room1, watch, necklace and applications', 'Hosts the persistent Thoth service'],
+    docs: 'https://github.com/Thothcraft/thothcraft-brain',
+  },
+  necklace: {
+    id: 'necklace', name: 'Necklace',
+    tagline: 'Wearable audio capture node',
+    specs: [['Role', 'Audio recording'], ['Firmware', 'CV1 necklace']],
+    features: ['Capture audio for the personal context pipeline'],
+    docs: 'https://github.com/Thothcraft/thothcraft-iot/tree/main/firmware/necklace',
   },
   esp32: {
     id: 'esp32',

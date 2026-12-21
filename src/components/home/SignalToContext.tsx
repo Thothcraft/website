@@ -1,33 +1,33 @@
 const COLUMNS = [
   {
     title: 'Observe',
-    body: 'Collect synchronized physical observations.',
-    tags: 'Radar · CSI · Camera · BLE · IMU · Environment · Computers',
+    body: 'Connect sensors and apps.',
+    tags: 'Room1 · Watch · Necklace · Desktop · Phone · Chrome',
   },
   {
     title: 'Understand',
-    body: 'Convert observations into semantic physical state.',
-    tags: 'Presence · Activity · Localization · Environment · Device state',
+    body: 'Edge Brain builds context locally.',
+    tags: 'Presence · Activity · Location · Digital activity',
   },
   {
     title: 'Remember',
-    body: 'Maintain a time-aware representation.',
-    tags: 'Spaces · Entities · States · Events · Relationships',
+    body: 'Keep a continuous working context.',
+    tags: 'Timeline · Memory · Conversation',
   },
   {
-    title: 'Connect',
-    body: 'Expose physical context to software.',
-    tags: 'SDK · REST · WebSocket · Events · Conditions · MCP',
+    title: 'Act',
+    body: 'Ask Thoth or delegate a task.',
+    tags: 'Assistant · Tasks · Approvals',
   },
 ]
 
-/** Section A — From signals to context. */
+/** Section A — From sensing to action. */
 export function SignalToContext() {
   return (
     <section className="section signals" id="platform" aria-labelledby="signals-h">
       <div className="section-head">
-        <p className="kicker">THE PIPELINE</p>
-        <h2 id="signals-h">From signals to context.</h2>
+        <p className="kicker">HOW IT WORKS</p>
+        <h2 id="signals-h">From sensing to action.</h2>
       </div>
       <div className="signals-grid">
         {COLUMNS.map((c, i) => (

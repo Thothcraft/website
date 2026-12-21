@@ -168,3 +168,6 @@
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-base { flex-direction: column; gap: 6px; }
 }
+
+.feature-capture { width: 100%; height: auto; display: block; border-radius: 6px; }
+.feature-unavailable { font-size: 0.82rem; opacity: 0.72; padding: 0.8rem 0; }

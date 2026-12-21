@@ -6,7 +6,7 @@ import { EventTimeline } from './EventTimeline'
 const ROOM_IDS = Object.keys(ROOMS) as RoomId[]
 
 /**
- * Section B — A living model of space. DOM-based explorer reusing the same
+ * Section B — A timeline of your world. DOM-based explorer reusing the same
  * demo context: pick a space or entity, see its state and recent events.
  */
 export function ContextExplorer() {
@@ -17,12 +17,11 @@ export function ContextExplorer() {
   return (
     <section className="section explorer" aria-labelledby="explorer-h">
       <div className="section-head">
-        <p className="kicker">THE MODEL</p>
+        <p className="kicker">CONTEXT EXPLORER · SAMPLE DATA</p>
         <div>
-          <h2 id="explorer-h">A living model of space.</h2>
+          <h2 id="explorer-h">A timeline of your world.</h2>
           <p className="lede">
-            Spaces, entities, states, events, relationships, history, confidence and
-            provenance — maintained continuously, queryable at any moment.
+            Explore illustrative room context. Real observations appear in your signed-in workspace.
           </p>
         </div>
       </div>

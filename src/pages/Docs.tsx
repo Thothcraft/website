@@ -27,7 +27,7 @@ const CARDS: DocCard[] = [
     ],
   },
   {
-    comp: 'Thoth node',
+    comp: 'Room1 node',
     repo: `${GH}/thothcraft-iot/tree/main/firmware/room-node`,
     tone: 'node',
     blurb:
@@ -51,11 +51,11 @@ const CARDS: DocCard[] = [
     ],
   },
   {
-    comp: 'Brain',
+    comp: 'Edge Brain + Thoth',
     repo: `${GH}/thothcraft-brain`,
     tone: 'cloud',
     blurb:
-      'The cloud context service: devices, models, captures, context map, predictions, event stream — the stable API behind hub and the phone app.',
+      'Local inference, timeline, persistent assistant and task runtime. The cloud profile handles accounts and connectivity.',
     pages: [
       { label: 'v1 API', href: `${GH}/thothcraft-brain#readme` },
       { label: 'Events / SSE', href: `${GH}/thothcraft-brain` },
@@ -67,7 +67,7 @@ const CARDS: DocCard[] = [
     repo: `${GH}/thothcraft-apps/tree/main/web/hub`,
     tone: 'hub',
     blurb:
-      'The web portal at hub.thothcraft.com — pair nodes, browse captures, manage models and automations, watch predictions live.',
+      'Signed-in web interface for the account and connected fleet.',
     pages: [
       { label: 'Portal', href: 'https://hub.thothcraft.com' },
       { label: 'Auth', href: `${GH}/thothcraft-apps/tree/main/web/hub` },
@@ -103,9 +103,9 @@ const CARDS: DocCard[] = [
 const PATHS = [
   {
     n: '01',
-    title: 'Bring a node online',
-    body: 'Install the node package, attach sensors (ESP32-C6 optional), expose on LAN, claim it in the portal.',
-    code: 'pip install thoth\nthoth daemon\nthoth expose --lan',
+    title: 'Set up Edge Brain',
+    body: 'Follow the deployment documentation and pair your owner account.',
+    code: 'github.com/Thothcraft/thothcraft-brain/tree/main/deploy/edge',
   },
   {
     n: '02',
@@ -115,9 +115,9 @@ const PATHS = [
   },
   {
     n: '03',
-    title: 'Drive context',
-    body: 'Whispy client talks to any node or Brain — same calls for sensors, captures, predictions, rules.',
-    code: 'import whispy\nc = whispy.Client()\nc.context_map()',
+    title: 'Use the assistant',
+    body: 'With an authenticated owner session, the Edge Brain exposes the shared Thoth state.',
+    code: 'GET /v1/thoth/state',
   },
 ]
 
@@ -142,9 +142,7 @@ export default function Docs() {
             One map.
           </h1>
           <p className="lede">
-            Thothcraft is a handful of parts that share one contract: nodes sense,
-            Whispy describes, Brain relates, the portal and the app act. Pick a
-            component below — each card links its repo and the pages that matter.
+            Source and setup guides for person1, Whispy, Edge Brain, Thoth and the apps.
           </p>
         </div>
       </section>
@@ -205,8 +203,8 @@ export default function Docs() {
         </p>
         <div className="docs-foot-cta">
           <Link className="tab-btn" to="/skill">Agent skill</Link>
-          <a className="tab-btn" href="https://hub.thothcraft.com" target="_blank" rel="noopener">
-            Open the portal ↗
+          <a className="tab-btn" href="https://hub.thothcraft.com/auth" target="_blank" rel="noopener">
+            Sign in ↗
           </a>
         </div>
       </section>

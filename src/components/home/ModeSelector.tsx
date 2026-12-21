@@ -7,7 +7,7 @@ interface ModeSelectorProps {
 }
 
 /**
- * Segmented five-state control. Uses tab semantics: one tabbable active tab,
+ * Segmented three-stage control. Uses tab semantics: one tabbable active tab,
  * arrow keys move selection. Scroll position and this control drive the same
  * state.
  */
@@ -40,7 +40,7 @@ export function ModeSelector({ mode, onChange }: ModeSelectorProps) {
           }}
           role="tab"
           aria-selected={mode === m}
-          tabIndex={mode === m ? 0 : -1}
+          tabIndex={mode === m || (mode === 'physical' && i === 0) ? 0 : -1}
           className={`mode-tab ${mode === m ? 'is-active' : ''}`}
           onClick={() => onChange(m)}
           onKeyDown={(e) => onKeyDown(e, i)}

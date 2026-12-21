@@ -6,6 +6,8 @@ import { HARDWARE, type HardwareId } from './specs'
 import './hardware.css'
 
 const CAMERA: Record<HardwareId, [number, number, number]> = {
+  "edge-brain": [1.25, 1, 1.35],
+  necklace: [0.55, 0.4, 0.75],
   room1: [1.25, 1.0, 1.35],
   esp32: [0.55, 0.45, 0.6],
   pinetime: [0.55, 0.4, 0.75],
@@ -27,9 +29,11 @@ export function HardwareViewer({ device, showSpecs = true, compact = false }: {
   showSpecs?: boolean
   compact?: boolean
 }) {
-  const [id, setId] = useState<HardwareId>(device ?? 'room1')
+  const [selected, setId] = useState<HardwareId>(device ?? 'room1')
+  const id = device ?? selected
+  const hasModel = id !== 'edge-brain' && id !== 'necklace'
   const [open, setOpen] = useState(false)
-  const [auto, setAuto] = useState(true)
+  const [auto, setAuto] = useState(false)
   const spec = HARDWARE[id]
 
   useEffect(() => {
@@ -51,7 +55,7 @@ export function HardwareViewer({ device, showSpecs = true, compact = false }: {
             ))}
           </div>
         )}
-        <Canvas key={id} shadows dpr={[1, 2]}
+        {hasModel ? <Canvas key={id} shadows dpr={[1, 2]}
                 camera={{ position: CAMERA[id], fov: 35, near: 0.01, far: 50 }}>
           <color attach="background" args={['#f4f1ea']} />
           <ambientLight intensity={0.65} />
@@ -66,7 +70,7 @@ export function HardwareViewer({ device, showSpecs = true, compact = false }: {
           <ContactShadows position={[0, -0.25, 0]} opacity={0.35} scale={3} blur={2.4} far={1} />
           <OrbitControls makeDefault enablePan={false} autoRotate
                          autoRotateSpeed={0.6} minDistance={0.3} maxDistance={4} />
-        </Canvas>
+        </Canvas> : <div className="hw-model-unavailable">{spec.name}<p>Verified 3D model not yet available.</p></div>}
         {id === 'room1' && (
           <button className="hw-toggle" onClick={() => { setAuto(false); setOpen((o) => !o) }}>
             {open ? 'Close enclosure' : 'Open enclosure'}

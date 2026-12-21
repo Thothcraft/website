@@ -8,14 +8,14 @@
 
 export type Mode = 'physical' | 'observations' | 'understanding' | 'context' | 'software'
 
-export const MODES: Mode[] = ['physical', 'observations', 'understanding', 'context', 'software']
+export const MODES: Mode[] = ['observations', 'context', 'software']
 
 export const MODE_LABELS: Record<Mode, string> = {
   physical: 'Physical',
-  observations: 'Observations',
+  observations: 'Sense',
   understanding: 'Understanding',
-  context: 'Context',
-  software: 'Software',
+  context: 'Understand',
+  software: 'Act',
 }
 
 export interface SpaceState {
@@ -81,12 +81,14 @@ export const demoContext: DemoContext = {
     { id: 'person-1', kind: 'person', label: 'Person', space: 'office', state: 'stationary', detail: 'seated at desk' },
     { id: 'person-2', kind: 'person', label: 'Person', space: 'living', state: 'walking', detail: 'kitchen → living area' },
     { id: 'computer-1', kind: 'device', label: 'Computer', space: 'office', state: 'active', detail: 'idle 0m' },
-    { id: 'node-office', kind: 'sensor', label: 'Thoth node', space: 'office', state: 'sensing', detail: 'radar · env' },
-    { id: 'node-living', kind: 'sensor', label: 'Thoth node', space: 'living', state: 'sensing', detail: 'radar · env' },
+    { id: 'room1', kind: 'sensor', label: 'Room1', space: 'office', state: 'sensing', detail: '60 GHz radar' },
+    { id: 'brain', kind: 'device', label: 'Edge Brain', space: 'office', state: 'processing', detail: 'local context' },
+    { id: 'watch', kind: 'sensor', label: 'Watch', space: 'office', state: 'connected', detail: 'motion' },
+    { id: 'necklace', kind: 'sensor', label: 'Necklace', space: 'office', state: 'connected', detail: 'audio' },
   ],
   hierarchy: [
     { label: 'HOME', children: ['OFFICE', 'LIVING AREA', 'BEDROOM'] },
-    { label: 'OFFICE', children: ['PERSON', 'COMPUTER', 'THOTH NODE'] },
+    { label: 'OFFICE', children: ['ROOM1', 'EDGE BRAIN', 'WATCH', 'NECKLACE', 'APPS'] },
   ],
 }
 

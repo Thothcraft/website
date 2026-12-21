@@ -22,10 +22,9 @@ export default function Hardware() {
     <div className="product-page">
       <section className="included">
         <p className="eyebrow">HARDWARE</p>
-        <h2>Official Thoth devices.</h2>
+        <h2>Thothcraft hardware.</h2>
         <p className="local-intro">
-          Drag to orbit. Every node serves its local dashboard at
-          {' '}<code>http://thoth-&lt;name&gt;.local:5000</code>.
+          Explore the person1 nodes and supporting hardware. Drag available models to orbit.
         </p>
         <HardwareViewer device={device} />
       </section>

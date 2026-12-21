@@ -3,61 +3,12 @@ import { useState } from 'react'
 type LayerCmd = { kind: 'pypi' | 'apt' | 'shell'; label: string; cmd: string }
 type LayerLink = { href: string; label: string }
 
-const STACK: Array<{
-  name: string
-  desc: string
-  cmds: LayerCmd[]
-  links: LayerLink[]
-}> = [
-  {
-    name: 'WHISPY',
-    desc: 'Physical data acquisition and synchronization.',
-    cmds: [
-      { kind: 'pypi', label: 'PyPI', cmd: 'pip install whispy' },
-      { kind: 'apt', label: 'Pi OS deps', cmd: 'sudo apt-get install -y python3-picamera2 python3-sense-hat python3-rpi.gpio' },
-    ],
-    links: [
-      { href: 'https://pypi.org/project/whispy/', label: 'PyPI' },
-      { href: 'https://docs.thothcraft.com/#/whispy/README', label: 'Docs' },
-    ],
-  },
-  {
-    name: 'THOTH',
-    desc: 'Continuous edge execution, inference and fusion.',
-    cmds: [
-      { kind: 'pypi', label: 'PyPI', cmd: 'pip install thoth-node' },
-      { kind: 'shell', label: 'Windows', cmd: '$f="$env:TEMP\\thoth-install.ps1"; irm https://get.thothcraft.com/install.ps1 -OutFile $f; & $f' },
-      { kind: 'shell', label: 'Linux / Pi', cmd: 'curl -fsSL https://get.thothcraft.com/install.sh | sudo bash' },
-    ],
-    links: [
-      { href: 'https://thothcraft.com/download', label: 'Installer' },
-      { href: 'https://github.com/Thothcraft/thothcraft-iot/tree/main/firmware/room-node', label: 'Source' },
-    ],
-  },
-  {
-    name: 'BRAIN',
-    desc: 'Spaces, entities, history, fleet and physical context.',
-    cmds: [{ kind: 'shell', label: 'Pair a node', cmd: 'thoth pair' }],
-    links: [
-      { href: 'https://hub.thothcraft.com', label: 'thothHUB' },
-      { href: 'https://github.com/Thothcraft/thothcraft-brain', label: 'Source' },
-    ],
-  },
-  {
-    name: 'CONTEXT INTERFACE',
-    desc: 'SDKs, APIs, events, conditions and agent protocols.',
-    cmds: [
-      { kind: 'pypi', label: 'PyPI', cmd: 'pip install whispy' },
-      { kind: 'shell', label: 'Node API', cmd: 'thoth sensors' },
-    ],
-    links: [{ href: 'https://docs.thothcraft.com/#/thoth/README', label: 'API reference' }],
-  },
-  {
-    name: 'INTELLIGENT SOFTWARE',
-    desc: 'Applications and agents that act on the world.',
-    cmds: [],
-    links: [{ href: 'https://thothcraft.com/#developers', label: 'Build on it' }],
-  },
+const STACK: Array<{ name: string; desc: string; cmds: LayerCmd[]; links: LayerLink[] }> = [
+  { name: 'WHISPY', desc: 'Sensor and device interfaces.', cmds: [], links: [{ href: 'https://github.com/Thothcraft/whispy', label: 'SDK' }] },
+  { name: 'EDGE BRAIN', desc: 'Local collection, inference, context and execution.', cmds: [], links: [{ href: 'https://github.com/Thothcraft/thothcraft-brain', label: 'Source' }] },
+  { name: 'THOTH', desc: 'Persistent, owner-specific assistant and working context.', cmds: [], links: [] },
+  { name: 'CLOUD BRAIN', desc: 'Account and remote connectivity.', cmds: [], links: [] },
+  { name: 'APPS', desc: 'Desktop, phone, Chrome and Hub interfaces.', cmds: [], links: [{ href: 'https://hub.thothcraft.com/auth', label: 'Sign in' }] },
 ]
 
 /** Section E — The stack. */
@@ -74,7 +25,7 @@ export function StackSection() {
     <section className="section stack" id="stack" aria-labelledby="stack-h">
       <div className="section-head">
         <p className="kicker">THE STACK</p>
-        <h2 id="stack-h">Four layers, one context.</h2>
+        <h2 id="stack-h">One connected system.</h2>
       </div>
       <ol className="stack-list">
         {STACK.map((s, i) => (

@@ -40,3 +40,6 @@
   .hw-viewer { grid-template-columns: 1fr; }
   .hw-stage { min-height: 360px; }
 }
+
+.hw-model-unavailable { display: grid; place-content: center; text-align: center; min-height: 310px; padding: 5rem 1rem 2rem; font-size: 1.3rem; }
+.hw-model-unavailable p { font-size: 0.85rem; opacity: 0.7; }

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Group, MathUtils } from 'three'
 import { AMBIENT } from '@/lib/motion-config'
 import { SCENE_COLORS as C } from '@/lib/scene-config'
-import { Ball, Cyl } from './parts'
+import { Ball, Box, Cyl } from './parts'
 
 type V3 = [number, number, number]
 
@@ -26,6 +26,13 @@ export function Person({ position, seated = false, rotationY = 0 }: PersonProps)
           {/* torso leaning slightly toward the desk */}
           <Cyl p={[0, 0.62, 0]} dims={[0.09, 0.12, 0.42]} c={C.person} r={[0.14, 0, 0]} />
           <Ball p={[0, 0.92, 0.05]} r0={0.095} c={C.personAccent} />
+          {/* Wearable nodes, schematic scale for visibility. */}
+          <mesh position={[0, 0.79, 0.025]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.085, 0.008, 8, 24]} />
+            <meshStandardMaterial color="#333832" />
+          </mesh>
+          <Box p={[0, 0.72, 0.115]} s={[0.05, 0.075, 0.025]} c="#343833" />
+          <Box p={[0.135, 0.65, 0.29]} s={[0.07, 0.025, 0.055]} c="#353b39" />
           {/* legs bent under the desk */}
           <Cyl p={[-0.08, 0.32, 0.1]} dims={[0.045, 0.045, 0.3]} c={C.person} r={[1.35, 0, 0]} />
           <Cyl p={[0.08, 0.32, 0.1]} dims={[0.045, 0.045, 0.3]} c={C.person} r={[1.35, 0, 0]} />

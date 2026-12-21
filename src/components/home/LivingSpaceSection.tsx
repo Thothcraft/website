@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Link } from 'react-router-dom'
 import { MODES, type Mode } from '@/data/demo-context'
 import { TRANSITION } from '@/lib/motion-config'
 import { useReducedMotion } from '@/lib/use-reduced-motion'
@@ -14,7 +13,7 @@ import { SceneFallback } from './SceneFallback'
 
 const LivingSpace = lazy(() => import('@/components/scene/LivingSpace'))
 
-const STEPS = 6 // hero + five modes
+const STEPS = MODES.length + 1 // hero + three stages
 
 interface StepCopy {
   kicker: string
@@ -29,9 +28,9 @@ const STEP_COPY: Record<Mode, StepCopy> = {
     body: 'People move. Devices operate. Rooms change. Most software cannot see any of it.',
   },
   observations: {
-    kicker: '02 — OBSERVATIONS',
-    title: 'Observations',
-    body: 'Different devices observe different parts of physical reality.',
+    kicker: '01 — SENSE',
+    title: 'Your world, connected.',
+    body: 'Room1 radar, watch, necklace and your apps send observations to Edge Brain.',
   },
   understanding: {
     kicker: '03 — UNDERSTANDING',
@@ -39,14 +38,14 @@ const STEP_COPY: Record<Mode, StepCopy> = {
     body: 'Thoth models transform sensor observations into meaningful physical state.',
   },
   context: {
-    kicker: '04 — CONTEXT',
-    title: 'Context',
-    body: 'Thoth maintains a time-aware representation of spaces, entities, states, relationships and events.',
+    kicker: '02 — UNDERSTAND',
+    title: 'A continuous memory.',
+    body: 'Edge Brain combines observations into a timeline and working context for Thoth.',
   },
   software: {
-    kicker: '05 — SOFTWARE',
-    title: 'Intelligent software',
-    body: 'Applications and agents use physical context without having to understand the sensors that produced it.',
+    kicker: '03 — ACT',
+    title: 'One assistant, everywhere.',
+    body: 'Speak to Thoth or delegate tasks from the desktop, phone, Chrome or Hub.',
   },
 }
 
@@ -63,13 +62,13 @@ function useIsMobile() {
 
 export function LivingSpaceSection() {
   const sectionRef = useRef<HTMLElement>(null)
-  const [step, setStep] = useState(0) // 0 = hero, 1..5 = modes
+  const [step, setStep] = useState(0) // 0 = hero, 1..3 = modes
   const [selectedRoom, setSelectedRoom] = useState<RoomId | null>(null)
   const reducedMotion = useReducedMotion()
   const isMobile = useIsMobile()
   const webgl = useWebGLSupport()
 
-  const mode: Mode = MODES[Math.max(0, step - 1)]
+  const mode: Mode = step === 0 ? 'physical' : MODES[step - 1]
 
   /* Scroll → step. Desktop only; mobile uses the selector directly. */
   useEffect(() => {
@@ -98,6 +97,7 @@ export function LivingSpaceSection() {
   const handleModeChange = useCallback(
     (m: Mode) => {
       const targetStep = MODES.indexOf(m) + 1
+      if (targetStep === 0) return
       if (isMobile) {
         setStep(targetStep)
         return
@@ -122,7 +122,7 @@ export function LivingSpaceSection() {
       ref={sectionRef}
       className="living-section"
       style={{ height: isMobile ? 'auto' : `${STEPS * 100}vh` }}
-      aria-label="Interactive demonstration: how Thoth transforms a physical space into context"
+      aria-label="Illustrative scene: how Thothcraft connects your devices"
     >
       <div className="living-sticky">
         {/* Scene layer */}
@@ -144,8 +144,7 @@ export function LivingSpaceSection() {
           <div className={`scene-veil ${showContext ? 'is-on' : ''}`} aria-hidden="true" />
           <p className="visually-hidden">
             A small open-plan interior with an office, a living area, and a bedroom.
-            Sensing nodes observe the space; the display cycles through physical,
-            observation, understanding, context, and software representations.
+            Room1, Edge Brain, wearables and apps connect observations to context and actions. This is a conceptual demonstration, not live sensor data.
           </p>
         </div>
 
@@ -161,23 +160,20 @@ export function LivingSpaceSection() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={TRANSITION.panel}
               >
-                <h1>The context layer between the physical world and intelligent software.</h1>
+                <h1>Your computer, everywhere.</h1>
                 <p className="hero-sub">
-                  Thoth turns physical observations into structured, time-aware context that
-                  software can understand and act on.
+                  Thothcraft connects your devices to Thoth, your persistent AI assistant on Edge Brain.
                 </p>
-                <p className="hero-sequence" aria-label="Physical world, observations, understanding, context, intelligent software">
-                  <span>Physical world</span><i aria-hidden="true">→</i>
-                  <span>observations</span><i aria-hidden="true">→</i>
-                  <span>understanding</span><i aria-hidden="true">→</i>
-                  <span>context</span><i aria-hidden="true">→</i>
-                  <span>intelligent software</span>
+                <p className="hero-sequence" aria-label="Sense, understand, act">
+                  <span>Sense</span><i aria-hidden="true">→</i>
+                  <span>Understand</span><i aria-hidden="true">→</i>
+                  <span>Act</span>
                 </p>
                 <div className="hero-ctas">
                   <button className="btn btn-primary" onClick={() => handleModeChange('observations')}>
-                    Explore how it works
+                    Explore person1
                   </button>
-                  <Link className="btn btn-ghost" to="/download">Build with Thoth</Link>
+                  <a className="btn btn-ghost" href="https://hub.thothcraft.com/auth">Sign in</a>
                 </div>
               </motion.div>
             ) : (
@@ -192,6 +188,7 @@ export function LivingSpaceSection() {
                 <p className="kicker">{copy!.kicker}</p>
                 <h2>{copy!.title}</h2>
                 <p>{copy!.body}</p>
+                <p className="kicker">Illustrative demo</p>
               </motion.div>
             )}
           </AnimatePresence>

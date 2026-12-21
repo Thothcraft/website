@@ -20,7 +20,7 @@ export function SceneFallback() {
   const living = rect(ROOMS.living.cx, ROOMS.living.cz, ROOMS.living.w, ROOMS.living.d)
 
   return (
-    <div className="scene-fallback" role="img" aria-label="Floor plan of the demonstration space: an office, a living area, and a bedroom, each with sensing nodes.">
+    <div className="scene-fallback" role="img" aria-label="Floor plan of the demonstration space: an office, a living area, and a bedroom, with Room1 and Edge Brain in the office.">
       <svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet">
         <rect x="0.5" y="0.5" width="99" height="69" fill="#e7e1d2" stroke="#b3ac9b" strokeWidth="0.5" />
         <rect {...office} fill="#ded5c2" stroke="#a89f8c" strokeWidth="0.4" />
@@ -33,7 +33,7 @@ export function SceneFallback() {
         <rect x="58" y="44" width="16" height="7" fill="#b6b0a1" rx="1" />
         {/* nodes */}
         <circle cx="5" cy="6" r="1.4" fill="#a3502e" />
-        <circle cx="95" cy="34" r="1.4" fill="#a3502e" />
+        <circle cx="12" cy="11" r="1.4" fill="#535853" />
         {/* people */}
         <circle cx="22" cy="18" r="1.6" fill="#5c564a" />
         <circle cx="66" cy="36" r="1.6" fill="#5c564a" />
