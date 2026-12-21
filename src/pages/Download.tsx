@@ -1,3 +1,4 @@
+import { parseReleases, findArtifact, repositoryFor, type Release } from '@/lib/releases'
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { CellLogo, CellLoader } from '../components/brand/CellLogo'
@@ -98,8 +99,6 @@ const PLATFORMS: Platform[] = [
 
 const FAMILIES: Platform['family'][] = ['Desktop', 'Edge', 'Mobile', 'Firmware', 'Browser']
 
-interface Asset { name: string; browser_download_url: string; size: number }
-interface Release { tag_name: string; name: string; published_at: string; html_url: string; assets: Asset[] }
 
 function detect(): PlatformId {
   const ua = navigator.userAgent.toLowerCase()
@@ -179,7 +178,7 @@ export default function Download() {
     let alive = true
     const get = (repo: string) =>
       fetch(feed(repo), { headers: { Accept: 'application/vnd.github+json' } })
-        .then((r) => (r.ok ? (r.json() as Promise<Release[]>) : []))
+        .then(async r => r.ok ? parseReleases(await r.json(), repo) : [])
         .catch(() => [] as Release[])
     Promise.all([get(IOT), get(APPS)]).then(([iot, apps]) => {
       if (!alive) return
@@ -190,18 +189,14 @@ export default function Download() {
     return () => { alive = false }
   }, [])
 
-  // Header metadata follows the device/firmware stream (thothcraft-iot).
-  const release = releases.find((r) => r.html_url.includes(IOT)) ?? releases[0] ?? null
   const platform = PLATFORMS.find((p) => p.id === selected) ?? PLATFORMS[0]
-  const assetFor = useMemo(() => (p: Platform) => {
-    for (const r of releases) {
-      const a = r.assets.find((x) => p.asset.test(x.name))
-      if (a) return a
-    }
-    return undefined
-  }, [releases])
-  const sums = release?.assets.find((a) => /SHA256SUMS/i.test(a.name))
-  const primary = assetFor(platform)
+  const repoFor = (p: Platform) => repositoryFor(p.family, APPS, IOT)
+  const assetFor = useMemo(() => (p: Platform) => findArtifact(releases, repositoryFor(p.family, APPS, IOT), p.asset)?.asset, [releases])
+  const selectedArtifact = findArtifact(releases, repoFor(platform), platform.asset)
+  const release = selectedArtifact?.release ?? releases.find(r => r.repo === repoFor(platform))
+  const releaseUrl = `https://github.com/${repoFor(platform)}/releases`
+  const sums = selectedArtifact?.release.assets.find((a) => /SHA256SUMS/i.test(a.name))
+  const primary = selectedArtifact?.asset
 
   return (
     <main className="download-page dl2">
@@ -223,9 +218,9 @@ export default function Download() {
                 Download for {platform.name} <small>{fmtSize(primary.size)}</small>
               </a>
             ) : (
-              <a className="download-button" href={RELEASES}>All releases ↗</a>
+              <a className="download-button" href={releaseUrl}>All releases ↗</a>
             )}
-            <span className="dl-detected">Detected: {platform.name} · <a href={RELEASES}>other versions</a></span>
+            <span className="dl-detected">Detected: {platform.name} · <a href={releaseUrl}>other versions</a></span>
           </div>
         </div>
       </section>
@@ -310,7 +305,7 @@ export default function Download() {
       <section className="dashboard-guide">
         <div className="guide-card dl-verify">
           <h3>Verify what you downloaded</h3>
-          <p>Every release ships a <code>SHA256SUMS</code> file signed with the Thoth release key.</p>
+          <p>Use the checksum published alongside the exact artifact. If no checksum or signature is listed, verification is not available here.</p>
           <div className="guide-grid">
             <pre className="cli-box"><code>{'# Windows (PowerShell)\nGet-FileHash .\\Thoth-Setup.exe -Algorithm SHA256'}</code></pre>
             <pre className="cli-box"><code>{'# macOS / Linux\nsha256sum -c SHA256SUMS --ignore-missing'}</code></pre>
@@ -320,8 +315,7 @@ export default function Download() {
       </section>
 
       <p className="note">
-        Desktop and Pi builds need nothing preinstalled. Firmware is signed: nodes and the app refuse unsigned
-        ESP32 or watch images. Questions? <a href="mailto:hello@thothcraft.com">hello@thothcraft.com</a>
+        Check each release for platform requirements, signatures and firmware compatibility before installing. Questions? <a href="mailto:hello@thothcraft.com">hello@thothcraft.com</a>
       </p>
     </main>
   )
