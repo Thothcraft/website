@@ -52,6 +52,7 @@ export function latestPublic(feed: unknown, repo: Repo, pattern: RegExp) {
 // Only this exact desktop build is eligible. Never surface debug APKs or firmware.
 export function desktopPreview(feed: unknown, platform: string) {
   const target = platform === 'windows' ? 'thothcraft-windows-setup-1.0.36.exe'
+    : platform === 'macos' ? 'thothcraft-1.0.36.dmg'
     : platform === 'linux' ? 'thoth_1.0.36_amd64.deb' : undefined
   if (!target || !Array.isArray(feed)) return
   const tag = 'edge-1.0.36-preview.1'

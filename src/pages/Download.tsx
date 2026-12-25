@@ -97,7 +97,7 @@ export default function Download() {
             setFeeds(old => ({ ...old, [repo]: undefined }))
             setRetry(n => n + 1)
           }}>Try again</button>
-        </> : <span>No public download for {platform.name} yet.</span>}
+        </> : <span>No stable download for {platform.name} yet.</span>}
       </div>
       {release && (release.digest || release.sums) && <details className="dl-check">
         <summary>Verify your download</summary>
@@ -105,9 +105,10 @@ export default function Download() {
         {release.digest && <p>SHA-256 <code>{release.digest}</code></p>}
         {release.sums && <a href={release.sums.browser_download_url}>Download checksums</a>}
       </details>}
-      {preview && <details className="dl-check">
+      {preview && <details key={platform.id} className="dl-check">
         <summary>Try the {platform.name} preview · 1.0.36</summary>
         <p>This test build needs a local Brain connection on 127.0.0.1 port 18000.
+          {platform.id === 'macos' && ' This Apple Silicon preview is ad hoc signed. It has not been notarized by Apple.'}
           {platform.id === 'windows' && ' The Windows installer is unsigned and has not been tested on a physical PC.'}</p>
         <p><a href={preview.notes}>Read the setup instructions</a></p>
         <p><a href={preview.file.browser_download_url}>Download {preview.file.name}</a></p>

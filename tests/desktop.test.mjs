@@ -61,3 +61,14 @@ test('preview is opt-in and requires the exact desktop file, origin, tag and has
     assert.equal(desktopPreview([{...r,assets:[{...a,...change}]}],'windows'),undefined)
   }
 })
+
+test('the Mac preview only advertises the verified Apple Silicon DMG', async () => {
+  const { desktopPreview } = await import('../src/pages/releases.ts')
+  const r = release('edge-1.0.36-preview.1')
+  r.prerelease = true
+  const a = r.assets[0]
+  a.name = 'thothcraft-1.0.36.dmg'
+  a.browser_download_url = a.browser_download_url.replace('thothcraft-windows-setup-1.2.3.exe',a.name)
+  assert.equal(desktopPreview([r],'macos').file.name,a.name)
+  assert.equal(desktopPreview([r],'windows'),undefined)
+})
