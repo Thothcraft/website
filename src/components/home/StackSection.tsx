@@ -8,7 +8,7 @@ const STACK: Array<{ name: string; desc: string; cmds: LayerCmd[]; links: LayerL
   { name: 'EDGE BRAIN', desc: 'Local collection, inference, context and execution.', cmds: [], links: [{ href: 'https://github.com/Thothcraft/thothcraft-brain', label: 'Source' }] },
   { name: 'THOTH', desc: 'Persistent, owner-specific assistant and working context.', cmds: [], links: [] },
   { name: 'CLOUD BRAIN', desc: 'Account and remote connectivity.', cmds: [], links: [] },
-  { name: 'APPS', desc: 'Desktop, phone, Chrome and Hub interfaces.', cmds: [], links: [{ href: 'https://hub.thothcraft.com/auth', label: 'Sign in' }] },
+  { name: 'APPS', desc: 'Desktop, phone, Chrome and Hub interfaces.', cmds: [], links: [{ href: '/download', label: 'Download' }, { href: 'https://hub.thothcraft.com/auth', label: 'Sign in' }] },
 ]
 
 /** Section E — The stack. */

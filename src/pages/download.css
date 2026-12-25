@@ -331,3 +331,9 @@ a.dl-asset:hover { opacity: 0.9; }
 }
 .dl-guarantees { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
 .skill-source { max-height: 480px; overflow: auto; font-size: 11.5px; line-height: 1.55; }
+
+.dl-check { margin-top: 20px; color: var(--ink-2); overflow-wrap: anywhere; }
+.dl-check summary { cursor: pointer; }
+.dl-installer .dl-cta { min-height: 54px; flex-wrap: wrap; }
+.dl-installer .download-button { max-width: 100%; white-space: normal; }
+.dl-installer .tab-btn:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
