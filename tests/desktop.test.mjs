@@ -49,11 +49,11 @@ test('mixed release exposes only its named desktop files',()=>{
 
 test('preview is opt-in and requires the exact desktop file, origin, tag and hash', async () => {
   const { desktopPreview } = await import('../src/pages/releases.ts')
-  const r = release('edge-1.0.36-preview.1')
+  const r = release('edge-1.0.37-preview.1')
   r.prerelease = true
   const a = r.assets[0]
-  a.name = a.name.replace('1.2.3','1.0.36')
-  a.browser_download_url = a.browser_download_url.replace('1.2.3','1.0.36')
+  a.name = a.name.replace('1.2.3','1.0.37')
+  a.browser_download_url = a.browser_download_url.replace('1.2.3','1.0.37')
   assert.equal(desktopPreview([r],'windows').file.name,a.name)
   assert.equal(latestPublic([r],APPS,win),undefined)
   for (const platform of ['android','watch','linux','ios']) assert.equal(desktopPreview([r],platform),undefined)
@@ -64,10 +64,10 @@ test('preview is opt-in and requires the exact desktop file, origin, tag and has
 
 test('the Mac preview only advertises the verified Apple Silicon DMG', async () => {
   const { desktopPreview } = await import('../src/pages/releases.ts')
-  const r = release('edge-1.0.36-preview.1')
+  const r = release('edge-1.0.37-preview.1')
   r.prerelease = true
   const a = r.assets[0]
-  a.name = 'thothcraft-1.0.36.dmg'
+  a.name = 'thothcraft-1.0.37.dmg'
   a.browser_download_url = a.browser_download_url.replace('thothcraft-windows-setup-1.2.3.exe',a.name)
   assert.equal(desktopPreview([r],'macos').file.name,a.name)
   assert.equal(desktopPreview([r],'windows'),undefined)

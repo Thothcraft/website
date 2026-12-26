@@ -86,7 +86,17 @@ export default function Download() {
           className={'tab-btn' + (p.id === platform.id ? ' active' : '')} onClick={() => select(p)}>{p.name}</button>)}
       </div>
       <div className="dl-cta" aria-live="polite">
-        {release ? <>
+        {preview ? <>
+          <div className="dl-preview">
+            <strong>Thothcraft 1.0.37 · Desktop preview</strong>
+            <p>New setup, file search and voice shortcuts. Requires a paired Brain reachable on this computer at 127.0.0.1 port 18000.</p>
+            {platform.id === 'windows' && <p>This preview is unsigned. Windows may block installation. Keep SmartScreen enabled. Wait for a signed build if your PC requires one.</p>}
+            {platform.id === 'macos' && <p>Apple Silicon only. This build has an ad hoc signature and is not notarized. macOS may block installation.</p>}
+          </div>
+          <a className="download-button" href={preview.file.browser_download_url}>Download {platform.name} preview
+            <small>{(preview.file.size / 1e6).toFixed(1)} MB</small></a>
+          <a className="dl-release-meta" href={preview.notes}>Setup instructions</a>
+        </> : release ? <>
           <a className="download-button" href={release.file.browser_download_url}>Download for {platform.name}
             <small>{(release.file.size / 1e6).toFixed(1)} MB</small></a>
           {release.notes ? <a className="dl-release-meta" href={release.notes}>Release notes · {release.tag}</a>
@@ -99,24 +109,31 @@ export default function Download() {
           }}>Try again</button>
         </> : <span>No stable download for {platform.name} yet.</span>}
       </div>
-      {release && (release.digest || release.sums) && <details className="dl-check">
+      {!preview && release && (release.digest || release.sums) && <details className="dl-check">
         <summary>Verify your download</summary>
         <p>{release.file.name}</p>
         {release.digest && <p>SHA-256 <code>{release.digest}</code></p>}
         {release.sums && <a href={release.sums.browser_download_url}>Download checksums</a>}
       </details>}
       {preview && <details key={platform.id} className="dl-check">
-        <summary>Try the {platform.name} preview · 1.0.36</summary>
-        <p>This test build needs a local Brain connection on 127.0.0.1 port 18000.
-          {platform.id === 'macos' && ' This Apple Silicon preview is ad hoc signed. It has not been notarized by Apple.'}
-          {platform.id === 'windows' && ' The Windows installer is unsigned and has not been tested on a physical PC.'}</p>
-        <p><a href={preview.notes}>Read the setup instructions</a></p>
-        <p><a href={preview.file.browser_download_url}>Download {preview.file.name}</a></p>
+        <summary>Verify this preview</summary>
+        <p>{preview.file.name}</p>
         <p>SHA-256 <code>{preview.file.digest?.slice(7)}</code></p>
+      </details>}
+      {preview && release && <details key={'previous-'+platform.id} className="dl-check">
+        <summary>Previous desktop version</summary>
+        <p>This build uses the previous interface and setup.</p>
+        <a href={release.file.browser_download_url}>{release.file.name}</a>
+        {release.digest && <p>SHA-256 <code>{release.digest}</code></p>}
+        {release.sums && <a href={release.sums.browser_download_url}>Download checksums</a>}
       </details>}
     </section>
     <section className="dl-steps" aria-label={platform.name + ' setup steps'}>
-      {platform.steps.map(([title, text], i) => <div key={title}><span>0{i+1}</span><h2>{title}</h2><p>{text}</p></div>)}
+      {(preview ? [
+        ['Connect', 'Use an existing paired Brain. A Brain on another computer needs a trusted local connection forwarded to port 18000.'],
+        ['Sign in', 'Open Thothcraft and choose the Google account linked to your Brain.'],
+        ['Set up', 'Choose capture permissions, optionally index files, then open the quick panel to try voice.']
+      ] : platform.steps).map(([title, text], i) => <div key={title}><span>0{i+1}</span><h2>{title}</h2><p>{text}</p></div>)}
     </section>
   </main>
 }

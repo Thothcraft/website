@@ -51,11 +51,11 @@ export function latestPublic(feed: unknown, repo: Repo, pattern: RegExp) {
 // Keep previews separate from automatic selection of stable, public downloads.
 // Only this exact desktop build is eligible. Never surface debug APKs or firmware.
 export function desktopPreview(feed: unknown, platform: string) {
-  const target = platform === 'windows' ? 'thothcraft-windows-setup-1.0.36.exe'
-    : platform === 'macos' ? 'thothcraft-1.0.36.dmg'
-    : platform === 'linux' ? 'thoth_1.0.36_amd64.deb' : undefined
+  const target = platform === 'windows' ? 'thothcraft-windows-setup-1.0.37.exe'
+    : platform === 'macos' ? 'thothcraft-1.0.37.dmg'
+    : platform === 'linux' ? 'thoth_1.0.37_amd64.deb' : undefined
   if (!target || !Array.isArray(feed)) return
-  const tag = 'edge-1.0.36-preview.1'
+  const tag = 'edge-1.0.37-preview.1'
   const root = 'https://github.com/' + APPS + '/releases/'
   const release = (feed as Release[]).find(r => r?.draft === false && r.prerelease === true &&
     r.tag_name === tag && r.html_url === root + 'tag/' + tag && Array.isArray(r.assets))

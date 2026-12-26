@@ -337,3 +337,7 @@ a.dl-asset:hover { opacity: 0.9; }
 .dl-installer .dl-cta { min-height: 54px; flex-wrap: wrap; }
 .dl-installer .download-button { max-width: 100%; white-space: normal; }
 .dl-installer .tab-btn:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+
+.dl2 .dl-preview { width: 100%; max-width: 46rem; line-height: 1.55; }
+.dl2 .dl-preview p { margin: .55rem 0; font-size: .96rem; }
+.dl2 .dl-cta:has(.dl-preview) { flex-wrap: wrap; }
